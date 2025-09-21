@@ -1,0 +1,67 @@
+.download-links-wrapper {
+  position: relative;
+  padding: 38px 0 28px;
+  @media only screen and (max-width: 767px) {
+    padding: 28px 0 28px;
+  }
+  .section-header.aligned-left {
+    padding-bottom: 10px;
+  }
+}
+
+.download-link {
+  position: relative;
+}
+
+.link-full-width {
+  background-color: $grey-light;
+  color: $primary;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 26px 15px 17px;
+  transition: all 0.5s ease-in-out;
+  .link-icon-type {
+    font-size: 26px;
+  }
+  .link-icon-action {
+    font-size: 20px;
+  }
+  .link-text {
+    text-align: left;
+    width: calc(100% - (24px + 20px));
+    @include font-size(16px);
+    line-height: calc(24 / 16);
+    font-weight: 700;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  & + .link-full-width {
+    margin-top: 12px;
+  }
+
+  &:hover,
+  &:focus {
+    color: #000000;
+    text-decoration: none;
+  }
+  @media only screen and (max-width: 767px) {
+    .link-icon-type {
+      font-size: 20px;
+    }
+    .link-icon-action {
+      font-size: 16px;
+    }
+    .link-text {
+      @include font-size(14px);
+    }
+  }
+}
+
+.filter-select {
+  padding-bottom: 30px;
+  max-width: 295px;
+  .choices__inner {
+    background: white;
+  }
+}

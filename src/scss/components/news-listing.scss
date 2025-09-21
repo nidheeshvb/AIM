@@ -1,0 +1,114 @@
+.news-listing {
+  position: relative;
+  padding: 73px 0 40px;
+  @media only screen and (max-width: 767px) {
+    padding: 45px 0 20px;
+  }
+}
+
+.news-slider-wrap {
+  width: 100%;
+  overflow: hidden;
+}
+
+.card-news-item {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  flex-flow: column wrap;
+  justify-content: space-between;
+  .tag-black {
+    margin-right: 14px;
+  }
+  a {
+    text-decoration: none;
+    transition: all 0.3s;
+    &:hover,
+    &:focus {
+      text-decoration: underline;
+    }
+  }
+  h4 {
+    @include font-size(18px);
+    line-height: calc(24 / 18);
+    letter-spacing: 0.36px;
+    color: $secondary;
+    margin-bottom: 10px;
+  }
+
+  p {
+    @include font-size(12px);
+    font-style: normal;
+    font-weight: 400;
+    line-height: calc(18 / 12);
+    color: $secondary;
+  }
+  .text-link {
+    margin-top: 10px;
+    display: inline-block;
+    &:hover,
+    &:focus {
+      text-decoration: none;
+    }
+  }
+}
+
+.news-item-head {
+  display: flex;
+  align-items: center;
+  flex-flow: row wrap;
+  padding-bottom: 25px;
+}
+
+@media only screen and (min-width: 800px) {
+  .news-listing .swiper-slide {
+    .card-news-item {
+      padding-right: 30px;
+      position: relative;
+    }
+    &:not(:last-child) {
+      .card-news-item {
+        &:after {
+          content: "";
+          position: absolute;
+          top: 0;
+          bottom: 0;
+          background: #f2f7f5;
+          width: 3px;
+          right: 0;
+        }
+      }
+    }
+  }
+  .link-holder.mobile-only {
+    display: none;
+  }
+}
+
+@media only screen and (max-width: 799px) {
+  .news-listing {
+    .card-news-item {
+      .text-link {
+        margin-top: -2px;
+      }
+    }
+    .news-slider-wrap {
+      position: relative;
+      padding-bottom: 40px;
+    }
+  }
+  .link-holder.mobile-only {
+    display: flex;
+    justify-content: flex-end;
+  }
+  .swiper-pagination {
+    .swiper-pagination-bullet {
+      width: 7px;
+      height: 7px;
+      background: rgba(22, 131, 98, 0.3);
+    }
+    .swiper-pagination-bullet-active {
+      background: $primary;
+    }
+  }
+}

@@ -1,0 +1,63 @@
+.two-cols-block {
+  position: relative;
+  padding: 40px 0 64px;
+  .section-header {
+    padding-bottom: 36px;
+  }
+  .row {
+    margin-right: -13px;
+    margin-left: -13px;
+  }
+  .row > * {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+  @media only screen and (max-width: 767px) {
+    padding: 50px 0 40px;
+    .section-header {
+      padding-bottom: 22px;
+    }
+    .row > * {
+      &:not(:last-child) {
+        margin-bottom: 15px;
+      }
+    }
+  }
+}
+
+.card-normal {
+  width: 100%;
+  background-color: $grey-light;
+
+  &-img {
+    width: 100%;
+    margin-bottom: 0;
+    overflow: hidden;
+    display: block;
+    img {
+      width: 100%;
+      transition: 0.5s ease-in-out;
+      transform: scale(1);
+    }
+  }
+  &-content {
+    padding: 25px 26px 30px;
+    .tag-black {
+      margin-bottom: 23px;
+    }
+    h4 {
+      padding-bottom: 4px;
+    }
+    .text-link {
+      margin-top: 3px;
+    }
+  }
+  &:hover,
+  &:focus {
+    .card-normal-img {
+      img {
+        transform: scale(1.1);
+      }
+    }
+  }
+}

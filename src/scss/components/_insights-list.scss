@@ -1,0 +1,13 @@
+.insights-list {
+  position: relative;
+  .row {
+    margin-right: -14px;
+    margin-left: -14px;
+    & > * {
+      padding: 14px;
+    }
+  }
+  .card-insights {
+    padding-bottom: 27px;
+  }
+}

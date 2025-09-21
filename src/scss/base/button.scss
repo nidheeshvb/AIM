@@ -1,0 +1,89 @@
+.text-link {
+  color: $primary;
+  @include font-size(16px);
+  font-style: normal;
+  font-weight: 700;
+  line-height: calc(28 / 16);
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.3s ease;
+  &:hover,
+  &:focus {
+    color: darken($primary, 10%);
+    transform: translateX(5px);
+    text-decoration: none;
+  }
+}
+
+.text-link-arrow {
+  color: $primary;
+  text-decoration: none;
+  @include font-size(18px);
+  line-height: calc(28 / 18);
+  font-weight: 700;
+  position: relative;
+  padding-right: 25px;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+
+  &:after {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    right: 0;
+    background: url(../images/arrow-right-green.svg) no-repeat;
+    background-size: contain;
+    background-position: 0 0;
+    top: 50%;
+    transform: translateY(calc(-50% + 2px));
+  }
+  &:hover {
+    opacity: 0.8;
+    padding-right: 20px;
+  }
+}
+
+.special-link {
+  color: $primary;
+  font-weight: 700;
+  padding-right: 20px;
+  position: relative;
+  text-decoration: none;
+  @include font-size(14px);
+  letter-spacing: 0.282px;
+  &:after {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 20px;
+    background: url("../images/arrow-up-green.svg") no-repeat center;
+    right: 0;
+    top: 0;
+  }
+}
+
+.text-link-icon {
+  text-decoration: none;
+  color: $primary;
+  display: inline-block;
+  @include font-size(18px);
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  i {
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 10px;
+    transition: all 0.3s ease;
+  }
+  &:hover,
+  &:focus {
+    opacity: 0.8;
+    i {
+      margin-left: 12px;
+      padding: 0;
+    }
+  }
+}

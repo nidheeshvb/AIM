@@ -1,0 +1,457 @@
+.section-normal {
+  position: relative;
+  display: block;
+  padding: 10px 0;
+  &-content {
+    margin-left: 112px;
+  }
+  h2 {
+    margin-bottom: 16px;
+    margin-top: 20px;
+  }
+  h3 {
+    color: $primary;
+    @include font-size(22px);
+    margin-top: 31px;
+    margin-bottom: 13px;
+  }
+  p {
+    @include font-size(15px);
+    line-height: calc(26 / 15);
+    padding-bottom: 10px;
+  }
+  ul {
+    padding: 0 0 12px;
+    margin: 0;
+    li {
+      list-style: none;
+      padding: 0 0 0 20px;
+      margin: 0 0 6px;
+      position: relative;
+      &:before {
+        content: "";
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: $primary;
+        position: absolute;
+        left: 0;
+        top: 10px;
+      }
+    }
+  }
+  @media only screen and (max-width: 1023px) {
+    &-content {
+      margin-left: 0;
+    }
+  }
+}
+
+.img-left {
+  float: left;
+  padding-right: 28px;
+  padding-bottom: 5px;
+}
+.img-right {
+  float: right;
+  padding-left: 28px;
+}
+
+@media only screen and (max-width: 600px) {
+  .img-left {
+    width: 100%;
+    padding-right: 0;
+    padding-bottom: 20px;
+  }
+  .img-right {
+    width: 100%;
+    padding: 0;
+    padding-bottom: 20px;
+  }
+}
+// full width img
+.full-width-img {
+  margin: 0;
+  img {
+    width: 100%;
+    height: auto;
+  }
+  figcaption {
+    position: relative;
+    padding: 10px 0 0;
+    @include font-size(12px);
+    font-weight: normal;
+    line-height: calc(22 / 12);
+    color: #7d7373;
+  }
+}
+// Video module styling
+.video-main--outer {
+  position: relative;
+  float: left;
+  width: 100%;
+  margin: 0;
+}
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  overflow: hidden;
+  float: left;
+
+  .play-button {
+    width: 60px;
+    height: 60px;
+    background: $primary;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+    img {
+      position: relative;
+    }
+  }
+  iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+}
+
+.video-poster {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  &:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.2);
+    z-index: 1;
+  }
+}
+
+.video-caption {
+  position: relative;
+  width: 100%;
+  padding: 12px 0;
+  font-size: calc(13 / 16) + rem;
+  line-height: calc(28 / 13);
+  font-weight: 400;
+  letter-spacing: 0.39px;
+  z-index: 3;
+  clear: both;
+}
+.video-wrapper video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+// testimonial block
+.testimonial-block {
+  position: relative;
+  display: block;
+  padding-top: 17px;
+  padding-bottom: 19px;
+}
+.testimonial-content {
+  position: relative;
+  border-radius: 180px 0;
+  background: #f2f7f5;
+  color: #168362;
+  padding: 40px 140px 37px 73px;
+  @include font-size(16px);
+  font-weight: 700;
+  letter-spacing: 0.32px;
+  line-height: calc(26 / 16);
+  p {
+    margin: 0;
+    position: relative;
+    width: 100%;
+    padding-left: 38px;
+    &:before {
+      content: "“";
+      position: absolute;
+      font-size: 60px;
+      font-weight: 700;
+      left: 0;
+      top: -26px;
+    }
+    &::after {
+      content: "”";
+      position: absolute;
+      font-size: 60px;
+      font-weight: 700;
+      color: #168362;
+      display: inline-block;
+      width: auto;
+      height: auto;
+      bottom: -24px;
+      line-height: 1;
+      display: inline-block;
+      vertical-align: middle;
+      padding-left: 10px;
+    }
+  }
+  @media only screen and (max-width: 1024px) {
+    border-radius: 100px 0;
+  }
+  @media only screen and (max-width: 767px) {
+    border-radius: 60px 0;
+    padding: 33px 46px 20px 20px;
+    p {
+      font-size: 15px;
+      &:before,
+      &:after {
+        font-size: 30px;
+      }
+      &:before {
+        left: 10px;
+        top: -11px;
+      }
+      &:after {
+        bottom: 0;
+      }
+    }
+  }
+}
+
+// Text blocks-----------------------------------------------
+.block-text {
+  position: relative;
+  padding: 28px 0 23px;
+  h2 {
+    padding-bottom: 10px;
+  }
+  .link-holder {
+    padding: 5px 0 15px;
+    display: block;
+  }
+  p {
+    @include font-size(15px);
+    line-height: calc(26 / 15);
+  }
+  .text-link-icon {
+    font-weight: 700;
+  }
+}
+
+// Teams accordion listing -------------------------------
+.block-team-list {
+  position: relative;
+  overflow: hidden;
+  padding: 0 0 43px;
+  .accordion-teams {
+    margin-left: 114px;
+    @media only screen and (max-width: 1023px) {
+      margin-left: 0;
+    }
+  }
+  // .card-team-member {
+  //   margin-bottom: 15px;
+  // }
+}
+.accordion-teams {
+  .accordion-item:first-of-type.active-item {
+    &:before,
+    &:after {
+      top: 0;
+    }
+  }
+  .accordion-button {
+    padding-right: 0;
+  }
+  .accordion-item.active-item {
+    position: relative;
+    background-color: $grey-light;
+    &:before,
+    &:after {
+      content: "";
+      position: absolute;
+      top: -3px;
+      bottom: -3px;
+      width: 100%;
+      background-color: $grey-light;
+    }
+    &:before {
+      left: -100%;
+    }
+    &:after {
+      right: -100%;
+    }
+  }
+  .accordion-body {
+    .row {
+      & > * {
+        margin-bottom: 13px;
+      }
+    }
+  }
+}
+
+.card-team-member {
+  position: relative;
+  background-color: #fff;
+  border-radius: 50px 0;
+  padding: 50px 50px 32px;
+  height: 100%;
+  display: flex;
+  flex-flow: column wrap;
+  justify-content: space-between;
+  span.sub-head {
+    @include font-size(14px);
+    color: $primary;
+    font-weight: 700;
+    line-height: normal;
+    display: block;
+    padding-bottom: 10px;
+  }
+  h3 {
+    @include font-size(24px);
+    font-weight: 300;
+    letter-spacing: 0.48px;
+    line-height: normal;
+    color: $secondary;
+    margin-bottom: 3px;
+  }
+  *,
+  p {
+    @include font-size(15px);
+    color: #7d7373;
+    font-weight: 400;
+    a {
+      color: $primary;
+      text-decoration: underline;
+    }
+  }
+  p {
+    line-height: calc(26 / 15);
+  }
+  ul {
+    margin: 0;
+    padding: 0 0 16px;
+    li {
+      list-style: none;
+      padding-left: 14px;
+      position: relative;
+      &::before {
+        content: "";
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background-color: $primary;
+        left: 0;
+        top: 11px;
+      }
+    }
+  }
+  .text-link-icon {
+    display: flex;
+    align-items: center;
+    @include font-size(14px);
+    padding-top: 7px;
+    i {
+      font-size: 23px;
+      margin-right: 5px;
+      margin-left: 0;
+      color: $primary;
+    }
+    color: $primary;
+  }
+}
+
+// Job listing block  ---------------------------
+.block-job-listing {
+  position: relative;
+  padding: 5px 0 40px;
+}
+
+.job-list {
+  position: relative;
+
+  &-item {
+    position: relative;
+    padding-bottom: 40px;
+    & + .job-list-item {
+      padding-top: 38px;
+      border-top: 1px solid #d9d9d9;
+    }
+    span.job-date {
+      @include font-size(15px);
+      color: $secondary;
+      line-height: 125%;
+      font-weight: 700;
+      padding-bottom: 14px;
+      display: block;
+    }
+    h3 {
+      @include font-size(22px);
+      font-weight: 700;
+      line-height: 140%;
+      padding-bottom: 9px;
+    }
+    span.job-time-stamp {
+      display: block;
+      @include font-size(15px);
+      font-weight: 400;
+      line-height: 120%;
+      color: #717171;
+      font-style: italic;
+      display: inline-block;
+      padding-bottom: 26px;
+    }
+    p {
+      @include font-size(15px);
+      line-height: calc(26 / 15);
+    }
+  }
+  .job-list-links {
+    padding-top: 2px;
+    padding-bottom: 18px;
+  }
+  .link-full-width + .link-full-width {
+    margin-top: 1px;
+  }
+  .btn-with-icon {
+    border-radius: 3px;
+    @include font-size(16px);
+    font-weight: 700;
+    line-height: normal;
+    letter-spacing: 0.48px;
+    padding: 10px 20px;
+    i {
+      margin-left: 10px;
+      vertical-align: middle;
+      line-height: 1;
+      margin-bottom: 1px;
+    }
+  }
+  @media only screen and (max-width: 767px) {
+    &-item {
+      h3 {
+        @include font-size(19px);
+      }
+      span.job-time-stamp,
+      p,
+      span.job-date {
+        @include font-size(13px);
+      }
+    }
+  }
+}

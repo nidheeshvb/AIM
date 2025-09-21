@@ -1,0 +1,135 @@
+// header styles
+body.mob-menu-active {
+  overflow: hidden;
+}
+.site-header {
+  position: relative;
+  padding: 10px 0 0;
+  background: white;
+  &.fixed-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    animation: slideDown 0.35s ease-out;
+    box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.2);
+  }
+  &.site-header-innerpage {
+    background: #fff;
+    box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.2);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.header__content {
+  display: block;
+
+  ul {
+    display: flex;
+    flex-flow: row wrap;
+
+    li {
+      list-style: none;
+
+      a {
+        text-decoration: none;
+      }
+    }
+  }
+}
+
+.header-content-mobile {
+  display: none;
+}
+
+// mobile menu animation
+.hamburger {
+  cursor: pointer;
+  display: block;
+  margin-left: 28px;
+  .line {
+    width: 20px;
+    height: 2px;
+    background-color: $secondary;
+    display: block;
+    margin: 5px auto;
+    transition: all 0.3s ease-in-out;
+    border-radius: 10px;
+  }
+  &.is-active {
+    .line {
+      &:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+      }
+      &:nth-child(2) {
+        opacity: 0;
+      }
+      &:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+    }
+  }
+}
+
+// Header: Responsive--------------------------------------
+@media only screen and (max-width: 1023px) {
+  .header-topbar {
+    & + .site-header {
+      .header__content {
+        top: 150px;
+      }
+    }
+  }
+  .site-header {
+    padding: 21px 0 20px;
+  }
+  .header__content {
+    display: none;
+    position: fixed;
+    background: white;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 9;
+    top: 78px;
+    flex-flow: column-reverse nowrap;
+    height: calc(100vh - 150px);
+    justify-content: space-between;
+    padding: 30px 20px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+
+    &.mob-menu-active {
+      display: flex;
+    }
+  }
+  .header-content-mobile {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+  .header__logo {
+    width: 116px;
+    display: block;
+  }
+}
+
+@keyframes opacityTransition {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 1;
+  }
+}

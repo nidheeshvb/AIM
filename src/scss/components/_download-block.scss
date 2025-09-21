@@ -1,0 +1,88 @@
+.block-download-apps {
+  position: relative;
+  padding: 45px 0 57px;
+  margin: 50px 0;
+  border-radius: 0 0 200px 0;
+  background: linear-gradient(90deg, #168362 0%, #005147 100%);
+  color: white;
+  h2 {
+    padding-bottom: 7px;
+  }
+
+  .img-holder {
+    img {
+      margin: -94px 0 -107px;
+    }
+  }
+  .app-download-links {
+    margin-top: 30px;
+  }
+  // responsive
+  @media only screen and (max-width: 991px) {
+    .img-holder {
+      img {
+        margin: -55px 0 -114px;
+      }
+    }
+  }
+  @media only screen and (max-width: 767px) {
+    border-radius: 0 0 130px 0;
+    margin: 25px 0;
+    .app-download-links {
+      flex-flow: column wrap;
+      align-items: flex-start;
+      a {
+        height: 55px;
+        img {
+          width: 100px;
+        }
+        & + a {
+          margin-left: 0;
+          margin-top: 13px;
+        }
+      }
+    }
+    .img-holder {
+      max-width: 220px;
+      float: right;
+      img {
+        margin: -124px -32px -75px 0;
+      }
+    }
+  }
+  @media only screen and (max-width: 420px) {
+    .img-holder {
+      max-width: 180px;
+      float: right;
+      img {
+        margin: -124px -32px -75px 0;
+      }
+    }
+  }
+}
+
+// generic
+.app-download-links {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 10px;
+
+  a {
+    display: inline-block;
+    position: relative;
+    border-radius: 4px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    padding: 9px 29px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    & + a {
+      margin-left: 7px;
+    }
+    &:hover,
+    &:focus {
+      opacity: 0.6;
+    }
+  }
+}

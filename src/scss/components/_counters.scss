@@ -1,0 +1,72 @@
+.block-counters {
+  position: relative;
+  padding: 40px 0 42px;
+  @media only screen and (max-width: 767px) {
+    padding: 20px 0 32px;
+  }
+  .row {
+    margin-right: -14px;
+    margin-left: -14px;
+  }
+  .row > * {
+    padding-left: 14px;
+    padding-right: 14px;
+    margin-bottom: 20px;
+  }
+}
+.card-counter {
+  border-radius: 50px 0;
+  background: linear-gradient(180deg, #168362 0%, #005147 100%);
+  width: 100%;
+  color: white;
+  text-align: center;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 37px 10px 20px;
+  flex-flow: column wrap;
+  justify-content: space-between;
+  .counter {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding-bottom: 13px;
+  }
+  span.count {
+    @include font-size(60px);
+    font-weight: 700;
+    line-height: 1;
+  }
+  span.info {
+    @include font-size(24px);
+    font-weight: 700;
+    line-height: calc(34 / 24);
+    display: block;
+    width: 100%;
+  }
+  .suffix {
+    @include font-size(24px);
+    font-weight: 700;
+    line-height: calc(34 / 24);
+  }
+  p {
+    @include font-size(15px);
+    font-weight: normal;
+    width: 100%;
+  }
+  @media only screen and (max-width: 1024px) {
+    span.count {
+      @include font-size(40px);
+    }
+    span.info,
+    .suffix {
+      @include font-size(16px);
+    }
+    p {
+      @include font-size(14px);
+    }
+  }
+}

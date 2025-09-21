@@ -1,0 +1,41 @@
+// background colors
+.bg-light-grey {
+  background-color: $grey-light;
+}
+
+// Common classes
+.tag {
+  @include font-size(9px);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.81px;
+  color: white;
+  padding: 7px 10px 6px;
+  display: inline-block;
+  line-height: 1;
+  margin-right: 5px;
+
+  &-black {
+    @extend .tag;
+    background-color: $secondary;
+  }
+
+  &-green {
+    @extend .tag;
+    text-transform: none;
+    background-color: $primary;
+    color: white;
+  }
+}
+
+.c-date {
+  @include font-size(11px);
+  font-style: normal;
+  font-weight: 400;
+  line-height: calc(18 / 11);
+  color: $clr-grey;
+}
+
+main.main-content {
+  min-height: 50vh;
+}

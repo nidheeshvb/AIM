@@ -1,0 +1,40 @@
+.program-list {
+  position: relative;
+  padding-top: 12px;
+  padding-bottom: 39px;
+
+  .card-program {
+    border-radius: 50px 0;
+    background: #f2f7f5;
+    color: $secondary;
+    .c-date {
+      color: #7d7373;
+    }
+    p i {
+      color: $primary;
+    }
+    .text-link {
+      color: $primary;
+      transition: all 0.3s ease;
+      &:hover,
+      &:focus {
+        color: darken($primary, 10%);
+      }
+    }
+  }
+  .row {
+    margin-right: -14px;
+    margin-left: -14px;
+    & > * {
+      padding: 14px;
+    }
+  }
+  @media only screen and (min-width: 768px) {
+    .pagination-wrapper {
+      padding-top: 51px;
+    }
+  }
+  @media only screen and (max-width: 767px) {
+    padding-bottom: 10px;
+  }
+}

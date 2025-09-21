@@ -1,0 +1,72 @@
+.block-service-listing {
+  position: relative;
+  padding: 30px 0 30px;
+  .section-header {
+    padding-bottom: 10px;
+  }
+}
+
+.service-listing-item {
+  border-radius: 5px;
+  border: 4px solid #f2f7f5;
+  position: relative;
+  display: block;
+  padding: 41px 34px 34px;
+  width: 100%;
+  text-decoration: none;
+  height: 100%;
+  transition: all 0.3s ease;
+  &-icon {
+    color: $primary;
+    font-size: 24px;
+    margin-bottom: 10px;
+  }
+  h5 {
+    @include font-size(18px);
+    font-style: normal;
+    font-weight: 700;
+    line-height: 133.333%;
+    letter-spacing: 0.36px;
+  }
+  &:hover,
+  &:focus {
+    border-color: $primary;
+    h5 {
+      color: $primary;
+    }
+  }
+}
+
+.service-listing {
+  .row {
+    margin-left: -13px;
+    margin-right: -13px;
+    & > * {
+      padding: 13px;
+    }
+  }
+  @media only screen and (max-width: 900px) {
+    .service-listing-item {
+      padding: 34px 25px 24px;
+    }
+  }
+  @media only screen and (max-width: 768px) {
+    .row {
+      & > * {
+        width: 50%;
+      }
+    }
+    .service-listing-item {
+      h5 {
+        @include font-size(16px);
+      }
+    }
+  }
+  @media only screen and (max-width: 500px) {
+    .row {
+      & > * {
+        width: 100%;
+      }
+    }
+  }
+}

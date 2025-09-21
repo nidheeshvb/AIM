@@ -1,0 +1,13 @@
+.innerpage-banner {
+  position: relative;
+  .banner-image {
+    position: relative;
+    img {
+      width: 100%;
+      border-radius: 0 0 200px 0;
+      @media only screen and (max-width: 767px) {
+        border-radius: 0 0 130px 0;
+      }
+    }
+  }
+}

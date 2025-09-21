@@ -1,0 +1,74 @@
+section.block-form {
+  position: relative;
+  padding: 20px 0 70px;
+  .section-header.aligned-left {
+    padding-bottom: 12px;
+  }
+  .btn-primary {
+    color: white;
+    background: $primary;
+    border-radius: 3px;
+    @include font-size(16px);
+    font-weight: 700;
+    padding: 7px 22px;
+    overflow: hidden;
+    position: relative;
+    &:before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background-color: $secondary;
+      transform: translateX(-110%);
+      box-sizing: border-box;
+      transition: 0.5s ease-in-out;
+      z-index: 1;
+    }
+    &:hover,
+    &:focus {
+      // background-color: $primary;
+      span {
+        display: block;
+        position: relative;
+        z-index: 2;
+      }
+      &:before {
+        transform: translateX(0);
+      }
+    }
+  }
+  .row {
+    margin-right: -10px;
+    margin-left: -10px;
+  }
+  .row > * {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .styled-checkbox {
+    padding-left: 0;
+    margin-bottom: 27px;
+  }
+  .form-submit {
+    padding-top: 11px;
+  }
+}
+
+.sub-description {
+  font-size: 13px;
+  span {
+    color: $primary;
+  }
+}
+
+.block-form-inner {
+  h3 {
+    @include font-size(22px);
+    font-weight: 700;
+    color: $primary;
+    padding-bottom: 6px;
+    padding-top: 26px;
+  }
+}

@@ -1,0 +1,126 @@
+.insights-block {
+  position: relative;
+  padding: 42px 0 40px;
+  @media only screen and (max-width: 767px) {
+    padding: 31px 0 31px;
+  }
+}
+
+.insights-grid {
+  width: 100%;
+  display: block;
+  padding-top: 10px;
+}
+
+.insights-slider {
+  width: 100%;
+  .row {
+    margin-left: -13px;
+    margin-right: -13px;
+    & > * {
+      padding-left: 13px;
+      padding-right: 13px;
+      height: auto;
+    }
+  }
+
+  .swiper-wrapper {
+    width: calc(100% + 30px);
+  }
+}
+
+.card-insights {
+  height: 100%;
+  display: flex;
+  flex-flow: column wrap;
+  justify-content: space-between;
+  &-img {
+    margin-bottom: 17px;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    display: block;
+    picture {
+      width: 100%;
+    }
+
+    img {
+      width: 100%;
+      transition: 0.5s ease-in-out;
+      transform: scale(1);
+    }
+
+    &-overlay {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      left: 0;
+      right: 0;
+      top: 0;
+      padding: 16px;
+      .tag-green {
+        float: right;
+        margin: 0;
+      }
+    }
+  }
+
+  &-content {
+    .tag-black {
+      margin-bottom: 26px;
+      padding: 6px 10px 5px;
+    }
+  }
+
+  h4 {
+    @include font-size(18px);
+    line-height: calc(24 / 18);
+    letter-spacing: 0.36px;
+    color: $secondary;
+  }
+
+  p {
+    @include font-size(12px);
+    font-style: normal;
+    font-weight: 400;
+    line-height: calc(18 / 12);
+    color: $secondary;
+  }
+  .text-link {
+    margin-top: 9px;
+  }
+  &:hover {
+    .card-insights-img {
+      img {
+        transform: scale(1.1);
+      }
+    }
+  }
+}
+
+// Responsive
+@media only screen and (max-width: 799px) {
+  .insights-grid {
+    padding-top: 15px;
+  }
+  .insights-slider {
+    padding-bottom: 44px;
+
+    .swiper-wrapper {
+      width: 100%;
+      flex-wrap: nowrap;
+      margin: 0;
+      .swiper-slide {
+        padding: 0;
+      }
+    }
+  }
+  .card-insights {
+    &-img {
+      margin-bottom: 20px;
+    }
+    .text-link {
+      margin-top: 0;
+    }
+  }
+}

@@ -1,0 +1,29 @@
+.breadcrumb-holder {
+  position: relative;
+  padding: 16px 0 0;
+  .breadcrumb {
+    @include font-size(14px);
+    font-weight: 400;
+    line-height: calc(24 / 14);
+  }
+  .breadcrumb-item {
+    display: flex;
+    align-items: center;
+    padding-left: 0;
+    padding-right: 13px;
+
+    a {
+      text-decoration: none;
+    }
+  }
+  .breadcrumb-item.active {
+    font-weight: 700;
+  }
+  .breadcrumb-item + .breadcrumb-item::before {
+    content: "";
+    width: 13px;
+    height: 10px;
+    background: url(../images/arrow-right-green-small.svg) no-repeat;
+    background-position: left center;
+  }
+}

@@ -1,0 +1,69 @@
+.block-two-cols {
+  position: relative;
+  margin: 30px 0;
+
+  .image-holder {
+    position: relative;
+    width: 100%;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+  .content-holder {
+    position: relative;
+    min-height: 310px;
+    display: flex;
+    align-items: center;
+    @include font-size(15px);
+    .row {
+      display: flex;
+      justify-content: flex-end;
+    }
+    h2 {
+      padding-bottom: 12px;
+    }
+    .text-link-icon {
+      margin-top: 15px;
+    }
+    p {
+      @include font-size(15px);
+      line-height: calc(26 / 15);
+    }
+  }
+  @media only screen and (max-width: 1000px) {
+    .content-holder {
+      @include font-size(14px);
+      [class*="col-"] {
+        padding: 23px 15px 9px 20px;
+      }
+    }
+  }
+  @media only screen and (max-width: 768px) {
+    margin: 10px 0;
+    .content-holder {
+      min-height: auto;
+      padding-top: 10px;
+
+      [class*="col-"] {
+        width: 100%;
+      }
+    }
+  }
+  @media only screen and (min-width: 769px) {
+    .image-holder {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 50%;
+      height: 100%;
+    }
+    .content-holder {
+      [class*="col-"] {
+        padding: 40px 15px 40px 46px;
+      }
+    }
+  }
+}

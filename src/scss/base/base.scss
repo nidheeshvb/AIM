@@ -1,0 +1,52 @@
+.container,
+.container-fluid,
+.container-lg,
+.container-md,
+.container-sm,
+.container-xl,
+.container-xxl,
+.container-xxxl {
+  padding-left: 20px;
+  padding-right: 20px;
+  // @include media-breakpoint-up(sm) {
+  //   padding-left: 1.5rem;
+  //   padding-right: 1rem;
+  // }
+
+  // @include media-breakpoint-up(md) {
+  //   padding-left: 30px;
+  //   padding-right: 1.5rem;
+  // }
+
+  @include media-breakpoint-up(md) {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+
+  @include media-breakpoint-up(lg) {
+    // padding-left: 60px;
+    // padding-right: 60px;
+  }
+  @include media-breakpoint-up(xl) {
+    // padding-left: 90px;
+    // padding-right: 90px;
+  }
+  @include media-breakpoint-up(xxl) {
+    padding-left: 88px;
+    padding-right: 88px;
+  }
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+html,
+body {
+  scroll-behavior: auto !important;
+}
+
+::selection {
+  background: #bfffeb;
+}

@@ -1,0 +1,98 @@
+// Font family override - must come before Bootstrap import
+$font-family-sans-serif: "Frutiger LT Com", sans-serif !default;
+@import "./bootstrap/mixins";
+
+// Link color
+// $link-color: $primary !default;
+// $link-hover-color: shift-color($link-color, $link-shade-percentage) !default;
+
+$font-size-base: 1rem !default;
+
+$primary: #168362; // Green
+$secondary: #101415;
+$success: #28a745;
+$info: #17a2b8;
+$warning: #ffc107;
+$danger: #dc3545;
+$light: #f8f9fa;
+$dark: #343a40;
+
+$clr-yellow: #fffd8a;
+
+$primary-700: #005147;
+$grey-light: #f2f7f5;
+$clr-grey: #7d7373;
+
+$body-bg: white !default;
+$body-color: #101415 !default;
+$table-striped-bg: #f2f7f5;
+$input-border-width: 3px;
+$input-border-color: #f2f7f5 !default;
+$form-select-border-color: #f2f7f5;
+$input-border-radius: 4px;
+
+$grid-breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 768px,
+  lg: 1024px,
+  xl: 1200px,
+  xxl: 1440px,
+  xxxl: 1600px,
+) !default;
+// Customize the container max-widths
+$container-max-widths: (
+  sm: 100%,
+  md: 100%,
+  lg: 100%,
+  xl: 100%,
+  xxl: 1440px,
+  xxxl: 1600px,
+) !default;
+
+$line-height-base: 1.5 !default;
+$paragraph-margin-bottom: 1rem !default;
+
+// Custom heading font sizes (overriding Bootstrap defaults)
+$h1-font-size: 3rem !default; // 48px (3rem * 16px)
+$h2-font-size: 1.875rem !default; // 30px (1.875rem * 16px)
+$h3-font-size: 1.5625rem !default; // 25px (1.5625rem * 16px)
+$h4-font-size: 1.25rem !default; // 20px (1.25rem * 16px)
+$h5-font-size: 1.125rem !default; // 18px (1.125rem * 16px)
+$h6-font-size: 1rem !default; // 16px (1rem * 16px)
+
+$headings-font-weight: 700 !default;
+// $headings-line-height: 1.2 !default;
+// @include media-breakpoint-down(xl) {
+//   $h1-font-size: $font-size-base * 3.75 !default;
+//   $h2-font-size: $font-size-base * 2.125 !default;
+
+$form-label-font-size: 15px !default;
+$form-label-font-weight: 700 !default;
+$form-label-color: $secondary !default;
+$form-label-margin-bottom: 11px !default;
+
+$input-font-size: 14px !default;
+$input-font-weight: 400 !default;
+$input-bg: #f2f7f5 !default;
+$input-border-color: #f2f7f5 !default;
+$input-color: $secondary !default;
+$input-border-width: 2px;
+$input-box-shadow: none;
+$input-border-radius: 0;
+$input-placeholder-color: #7d7373;
+$input-padding-y: 13px;
+$input-padding-x: 12px;
+$input-line-height: 1.43;
+$input-focus-bg: rgba(0, 161, 255, 0.05);
+$input-focus-border-color: rgba(0, 161, 255, 0.7);
+$input-focus-box-shadow: none;
+
+$link-color: #168362 !default;
+$link-decoration: none !default;
+$link-hover-decoration: underline !default;
+
+$grid-gutter-width: 1.875rem !default;
+
+// base path for images
+$base-image-path: "../images/";

@@ -1,0 +1,42 @@
+.news-list {
+  position: relative;
+  padding: 10px 0 10px;
+
+  .card-news-item {
+    position: relative;
+    border-radius: 3px;
+    background: #f2f7f5;
+    padding: 30px;
+    height: 100%;
+  }
+
+  .row {
+    margin-right: -14px;
+    margin-left: -14px;
+    & > * {
+      padding: 14px;
+    }
+  }
+}
+
+.pagination-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: 41px 0 40px;
+}
+.page-link {
+  @include font-size(18px);
+  font-weight: 300;
+}
+
+.page-item {
+  padding: 0 3px;
+}
+.page-item.active {
+  .page-link {
+    background: transparent;
+    color: $primary;
+    font-weight: 700;
+  }
+}
