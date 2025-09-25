@@ -1,85 +1,60 @@
 import * as bootstrap from "bootstrap";
 
-// Fixed header-----------------------------------------------------
-
+// Fixed header
 document.addEventListener("DOMContentLoaded", function () {
   const mainHeader = document.querySelector(".site-header");
   if (mainHeader) {
     const stickyPoint = mainHeader.offsetTop + 200;
-
     const updateHeaderState = () => {
       const scrollY = window.scrollY;
-
       if (scrollY > stickyPoint) {
         mainHeader.classList.add("fixed-header");
       } else {
         mainHeader.classList.remove("fixed-header");
       }
     };
-
-    // Initial setup
     updateHeaderState();
-
-    // Optimize event listeners
     let resizeTimeout;
     window.addEventListener("resize", () => {
       clearTimeout(resizeTimeout);
       resizeTimeout = setTimeout(updateHeaderState, 100);
     });
-
     window.addEventListener("scroll", updateHeaderState);
   }
 });
 
-// Mobile menu--------------------------------------------------------------------------------
+// Mobile menu
 document.addEventListener("DOMContentLoaded", () => {
   const hamburger = document.querySelector(".hamburger");
   const menu = document.querySelector(".header__content");
   const body = document.body;
-  // Toggle mobile menu -
   hamburger.addEventListener("click", () => {
     const isActive = hamburger.classList.toggle("is-active");
     menu.classList.toggle("mob-menu-active");
     body.classList.toggle("mob-menu-active");
-
-    // Remove 'active' from all <li> elements and close submenus when the menu is closed
     if (!isActive) {
-      const allListItems = document.querySelectorAll("li");
-      allListItems.forEach((li) => li.classList.remove("active"));
-
-      const submenus = document.querySelectorAll(
-        ".nav-mega-menu.sub-menu-active"
-      );
-      submenus.forEach((submenu) =>
-        submenu.classList.remove("sub-menu-active")
-      );
-    } else {
-      // Align the .link-active item when the menu opens
-      //   alignActiveItem();
+      document
+        .querySelectorAll("li")
+        .forEach((li) => li.classList.remove("active"));
+      document
+        .querySelectorAll(".nav-mega-menu.sub-menu-active")
+        .forEach((submenu) => submenu.classList.remove("sub-menu-active"));
     }
   });
-
-  // Submenu toggle functionality
-  const menuArrows = document.querySelectorAll(".menu-arrow");
-  menuArrows.forEach((arrow) => {
+  document.querySelectorAll(".menu-arrow").forEach((arrow) => {
     arrow.addEventListener("click", () => {
       const navDropdown = arrow.nextElementSibling;
       const parentLi = arrow.closest("li");
-
       if (navDropdown && navDropdown.classList.contains("sub-menu-active")) {
         navDropdown.classList.remove("sub-menu-active");
         parentLi.classList.remove("active");
       } else {
-        const allSubmenus = document.querySelectorAll(
-          ".nav-mega-menu.sub-menu-active"
-        );
-        allSubmenus.forEach((submenu) =>
-          submenu.classList.remove("sub-menu-active")
-        );
-
-        const allListItems = document.querySelectorAll("li");
-        allListItems.forEach((li) => li.classList.remove("active"));
-
+        document
+          .querySelectorAll(".nav-mega-menu.sub-menu-active")
+          .forEach((submenu) => submenu.classList.remove("sub-menu-active"));
+        document
+          .querySelectorAll("li")
+          .forEach((li) => li.classList.remove("active"));
         navDropdown.classList.add("sub-menu-active");
         parentLi.classList.add("active");
       }
@@ -87,15 +62,10 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-// header top slider---------------------------------------------------------------------
+// Header top slider
 document.addEventListener("DOMContentLoaded", function () {
-  // Check if Swiper is available
-  if (typeof Swiper === "undefined") {
-    return;
-  }
-
-  // Initialize the header text slider
-  const headerSlider = new Swiper(".header-topbar .text-slider", {
+  if (typeof Swiper === "undefined") return;
+  new Swiper(".header-topbar .text-slider", {
     slidesPerView: 1,
     spaceBetween: 0,
     loop: true,
@@ -109,61 +79,39 @@ document.addEventListener("DOMContentLoaded", function () {
       delay: 4000,
       disableOnInteraction: false,
     },
-    effect: "fade", // Changed from "slide" to "fade"
-    fadeEffect: {
-      crossFade: true,
-    },
+    effect: "fade",
+    fadeEffect: { crossFade: true },
     speed: 500,
     breakpoints: {
-      640: {
-        spaceBetween: 0,
-      },
-      768: {
-        spaceBetween: 0,
-      },
-      1024: {
-        spaceBetween: 0,
-      },
+      640: { spaceBetween: 0 },
+      768: { spaceBetween: 0 },
+      1024: { spaceBetween: 0 },
     },
   });
 });
 
-// News slider----------------------------------------------------------
+// News slider
 gsap.registerPlugin(ScrollTrigger);
-
-// Define swiperInstances object to store Swiper instances
 const swiperInstances = {};
-
 const lpNewsSlider = document.querySelector(".news-slider");
 const newsSlides = document.querySelectorAll(".news-listing .swiper-slide");
 const newsPagination = document.querySelector(
   ".news-slider .swiper-pagination"
 );
-
 if (lpNewsSlider && newsSlides.length > 0 && newsPagination) {
-  // Initialize Swiper
   const lpNewsSwiper = new Swiper(".news-slider", {
     slidesPerView: 1.5,
     spaceBetween: 20,
     breakpoints: {
-      500: {
-        slidesPerView: 2,
-        spaceBetween: 13,
-      },
-      800: {
-        slidesPerView: 3,
-        spaceBetween: 43,
-      },
+      500: { slidesPerView: 2, spaceBetween: 13 },
+      800: { slidesPerView: 3, spaceBetween: 43 },
     },
     pagination: {
       el: ".news-slider .swiper-pagination",
       clickable: true,
     },
   });
-
   swiperInstances["lpNewsSwiper"] = lpNewsSwiper;
-
-  // GSAP animation when block comes into view
   gsap.from(newsSlides, {
     scrollTrigger: {
       trigger: ".news-listing",
@@ -176,8 +124,6 @@ if (lpNewsSlider && newsSlides.length > 0 && newsPagination) {
     stagger: 0.2,
     ease: "power2.out",
   });
-
-  // Animate active slide on change
   lpNewsSwiper.on("slideChangeTransitionStart", () => {
     const activeSlide = lpNewsSwiper.slides[lpNewsSwiper.activeIndex];
     if (activeSlide) {
@@ -189,7 +135,8 @@ if (lpNewsSlider && newsSlides.length > 0 && newsPagination) {
     }
   });
 }
-// Hero slider----------------------------------------
+
+// Hero slider
 const heroSliderEl = document.querySelector(".hero-slider");
 if (heroSliderEl) {
   const heroSlider = new Swiper(".hero-slider", {
@@ -213,15 +160,9 @@ if (heroSliderEl) {
         animateArrows();
       },
       slideChangeTransitionStart: function () {
-        const prevSlide = this.slides[this.previousIndex];
-        animateOut(prevSlide);
-
+        animateOut(this.slides[this.previousIndex]);
         const nextSlide = this.slides[this.activeIndex];
-        gsap.set(nextSlide.querySelectorAll("h1, p, a"), {
-          opacity: 0,
-          y: 10,
-        });
-
+        gsap.set(nextSlide.querySelectorAll("h1, p, a"), { opacity: 0, y: 10 });
         gsap.set(
           ".hero-slider .swiper-button-prev, .hero-slider .swiper-button-next",
           {
@@ -236,8 +177,6 @@ if (heroSliderEl) {
       },
     },
   });
-
-  // Animate IN (text)
   function animateIn(slide) {
     if (!slide) return;
     const elements = slide.querySelectorAll("h1, p, a");
@@ -250,8 +189,6 @@ if (heroSliderEl) {
       overwrite: "auto",
     });
   }
-
-  // Animate OUT (text)
   function animateOut(slide) {
     if (!slide) return;
     const elements = slide.querySelectorAll("h1, p, a");
@@ -264,8 +201,6 @@ if (heroSliderEl) {
       overwrite: "auto",
     });
   }
-
-  // Animate arrows in (after slide transition)
   function animateArrows() {
     gsap.to(
       ".hero-slider .swiper-button-prev, .hero-slider .swiper-button-next",
@@ -280,11 +215,10 @@ if (heroSliderEl) {
   }
 }
 
-// Insights slider----------------------------------------------
+// Insights slider
 document.addEventListener("DOMContentLoaded", function () {
   const insightsSlider = document.querySelector(".insights-slider");
   let insightsSwiper = null;
-
   function initInsightsSwiper() {
     if (!insightsSlider) return;
     if (window.innerWidth < 800) {
@@ -293,10 +227,7 @@ document.addEventListener("DOMContentLoaded", function () {
           slidesPerView: 1.5,
           spaceBetween: 40,
           breakpoints: {
-            500: {
-              slidesPerView: 2,
-              spaceBetween: 30,
-            },
+            500: { slidesPerView: 2, spaceBetween: 30 },
           },
           pagination: {
             el: ".insights-slider .swiper-pagination",
@@ -313,7 +244,6 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
   }
-
   if (insightsSlider) {
     initInsightsSwiper();
     window.addEventListener("resize", () => {
@@ -321,10 +251,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 });
-
 gsap.registerPlugin(ScrollTrigger);
-
-// Animate insights cards on scroll
 const insightsSlides = document.querySelectorAll(
   ".insights-block .swiper-slide"
 );
@@ -342,11 +269,11 @@ if (insightsSlides.length > 0) {
     stagger: 0.2,
   });
 }
-// Pricing table -------------------------------------------------------------------------
+
+// Pricing table slider
 document.addEventListener("DOMContentLoaded", function () {
   const pricingSlider = document.querySelector(".pricing-table-slider");
   let pricingSwiper = null;
-
   function initPricingSwiper() {
     if (!pricingSlider) return;
     if (window.innerWidth < 800) {
@@ -355,10 +282,7 @@ document.addEventListener("DOMContentLoaded", function () {
           slidesPerView: 1.2,
           spaceBetween: 0,
           breakpoints: {
-            500: {
-              slidesPerView: 1.5,
-              spaceBetween: 14,
-            },
+            500: { slidesPerView: 1.5, spaceBetween: 14 },
           },
           pagination: {
             el: ".pricing-table-slider .swiper-pagination",
@@ -375,7 +299,6 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
   }
-
   if (pricingSlider) {
     initPricingSwiper();
     window.addEventListener("resize", () => {
@@ -384,49 +307,31 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 });
 
-// Video player----------------------------------------------------------------------------
+// Video player
 document.addEventListener("DOMContentLoaded", () => {
-  // Check if any .video-poster exists in the DOM
   const posters = document.querySelectorAll(".video-poster");
-  if (!posters.length) {
-    return;
-  }
-
+  if (!posters.length) return;
   posters.forEach((poster) => {
     poster.addEventListener("click", () => {
       const videoURL = poster.dataset.video;
       const videoType = poster.dataset.type;
       const wrapper = poster.closest(".video-wrapper");
       if (!wrapper || !videoURL || !videoType) return;
-
-      // Pause all MP4 <video> elements
       document.querySelectorAll("video").forEach((vid) => {
-        if (!vid.paused) {
-          vid.pause();
-        }
+        if (!vid.paused) vid.pause();
       });
-
-      // Pause all YouTube iframes via postMessage
       document.querySelectorAll("iframe").forEach((frame) => {
         try {
           frame.contentWindow?.postMessage(
-            JSON.stringify({
-              event: "command",
-              func: "pauseVideo",
-              args: "",
-            }),
+            JSON.stringify({ event: "command", func: "pauseVideo", args: "" }),
             "*"
           );
         } catch (e) {}
       });
-
       let embedCode = "";
-
       if (videoType === "youtube") {
-        // Ensure enablejsapi=1 is present
         const youtubeURL = new URL(videoURL, window.location.origin);
         youtubeURL.searchParams.set("enablejsapi", "1");
-
         embedCode = `
           <iframe src="${youtubeURL.toString()}"
                   allow="autoplay; encrypted-media"
@@ -440,42 +345,33 @@ document.addEventListener("DOMContentLoaded", () => {
           </video>
         `;
       }
-
       wrapper.innerHTML = embedCode;
     });
   });
 });
 
-// Counter animation---------------------------------------------------------------------
+// Counter animation
 document.addEventListener("DOMContentLoaded", () => {
   const counters = document.querySelectorAll(".count");
-  if (!counters.length) return; // Exit if no counters in DOM
-
-  const speed = 2000; // duration in ms
-
+  if (!counters.length) return;
+  const speed = 2000;
   const animateCounter = (el) => {
-    // Clean number: keep digits, dot and comma
     let raw = el.innerText.trim();
     let target = parseFloat(raw.replace(/\./g, "").replace(",", ".")) || 0;
     let decimalPlaces = (raw.split(",")[1] || "").length;
-
     let startTime = null;
-
     function updateCounter(timestamp) {
       if (!startTime) startTime = timestamp;
       let progress = Math.min((timestamp - startTime) / speed, 1);
       let value = target * progress;
-
       if (decimalPlaces > 0) {
         el.innerText = value.toFixed(decimalPlaces).replace(".", ",");
       } else {
         el.innerText = Math.floor(value).toLocaleString("it-IT");
       }
-
       if (progress < 1) {
         requestAnimationFrame(updateCounter);
       } else {
-        // final fix to show exact target value
         if (decimalPlaces > 0) {
           el.innerText = target.toFixed(decimalPlaces).replace(".", ",");
         } else {
@@ -483,11 +379,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       }
     }
-
     requestAnimationFrame(updateCounter);
   };
-
-  // trigger once on scroll
   const observer = new IntersectionObserver(
     (entries, obs) => {
       entries.forEach((entry) => {
@@ -499,14 +392,11 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     { threshold: 0.5 }
   );
-
   counters.forEach((counter) => observer.observe(counter));
 });
 
-// Gsap animations----------------------------------------------------------
-
+// GSAP animations
 gsap.registerPlugin(ScrollTrigger);
-
 const linkListItems = document.querySelectorAll(".link-list .col-6.col-md-3");
 if (linkListItems.length > 0) {
   gsap.from(linkListItems, {
@@ -522,7 +412,6 @@ if (linkListItems.length > 0) {
     stagger: 0.2,
   });
 }
-
 const programListItems = document.querySelectorAll(
   ".program-listing .col-md-4"
 );
@@ -540,7 +429,6 @@ if (programListItems.length > 0) {
     stagger: 0.2,
   });
 }
-
 const twoColsItems = document.querySelectorAll(".two-cols-block .col-md-6");
 if (twoColsItems.length > 0) {
   gsap.from(twoColsItems, {
@@ -556,7 +444,6 @@ if (twoColsItems.length > 0) {
     stagger: 0.2,
   });
 }
-
 const downloadAppsCol = document.querySelectorAll(
   ".block-download-apps .col-md-7"
 );
@@ -573,7 +460,6 @@ if (downloadAppsCol.length > 0) {
     ease: "power2.out",
   });
 }
-
 const downloadAppsImg = document.querySelectorAll(
   ".block-download-apps .img-holder img"
 );
@@ -591,7 +477,6 @@ if (downloadAppsImg.length > 0) {
     delay: 0.2,
   });
 }
-
 const partnersHeading = document.querySelectorAll(
   ".partners-listing .heading-block"
 );
@@ -608,7 +493,6 @@ if (partnersHeading.length > 0) {
     ease: "power2.out",
   });
 }
-
 const partnersLogos = document.querySelectorAll(
   ".partners-listing .partner-logo img"
 );
@@ -627,71 +511,57 @@ if (partnersLogos.length > 0) {
   });
 }
 
-// Accordion addional class-------------------------------------
+// Accordion additional class
 const accordionCollapses = document.querySelectorAll(".accordion-collapse");
 if (accordionCollapses.length > 0) {
   accordionCollapses.forEach((el) => {
     el.addEventListener("show.bs.collapse", function () {
       this.closest(".accordion-item").classList.add("active-item");
     });
-
     el.addEventListener("hide.bs.collapse", function () {
       this.closest(".accordion-item").classList.remove("active-item");
     });
   });
 }
 
-// Custom select-------------------------------------------------
-// Apply Choices.js to all selects if any exist
+// Custom select
 const selectElements = document.querySelectorAll("select");
 if (selectElements.length > 0) {
   selectElements.forEach((el) => {
     new Choices(el, {
-      searchEnabled: false, // allow search inside dropdown
-      itemSelectText: "", // hide "Press to select" text
+      searchEnabled: false,
+      itemSelectText: "",
     });
   });
 }
-// File upload----------------------------------------------------
-// Check if upload template and file input exist before initializing FilePond
+
+// File upload
 const uploadTemplateEl = document.getElementById("uploadTemplate");
 const fileUploadEl = document.querySelector("#fileUpload");
-
 if (uploadTemplateEl && fileUploadEl) {
-  // Grab custom text & icon HTML
   const customLabel = uploadTemplateEl.innerHTML;
-
-  // Create FilePond
   FilePond.create(fileUploadEl, {
     allowMultiple: true,
     maxFileSize: "5MB",
-    credits: false, // removes watermark/credits
+    credits: false,
     labelIdle: customLabel,
   });
 }
 
-// Phone code selector----------------------------------------------
-
-// Enhance select with Choices.js and sync dial code with selected country
+// Phone code selector
 const countrySelectEl = document.getElementById("country");
 const dialCodeBox = document.getElementById("dialCode");
-
 if (countrySelectEl) {
-  // Initialize Choices.js with search enabled
   const countrySelect = new Choices(countrySelectEl, {
     searchEnabled: true,
     itemSelectText: "",
-    shouldSort: false, // preserve original order if needed
+    shouldSort: false,
   });
-
-  // Set initial dial code if a country is preselected
   if (dialCodeBox && countrySelectEl.selectedOptions.length) {
     const selectedOption = countrySelectEl.selectedOptions[0];
     const dial = selectedOption.getAttribute("data-dial");
     if (dial) dialCodeBox.value = dial;
   }
-
-  // Update dial code on country change
   countrySelectEl.addEventListener("change", function () {
     if (dialCodeBox && this.selectedOptions.length) {
       const selectedOption = this.selectedOptions[0];
